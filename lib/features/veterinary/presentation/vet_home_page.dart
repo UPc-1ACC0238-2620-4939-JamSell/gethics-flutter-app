@@ -7,6 +7,7 @@ import '../../../shared/widgets/state_views.dart';
 import '../../livestock/presentation/animal_detail_page.dart';
 import '../../livestock/presentation/animal_list_page.dart';
 import '../../livestock/presentation/animal_list_view_model.dart';
+import '../../livestock/presentation/qr_scan_page.dart';
 import '../../sanitary/data/sanitary_sync_service.dart';
 import '../../sanitary/presentation/clinical_history_page.dart';
 import '../../sanitary/presentation/register_event_page.dart';
@@ -102,6 +103,13 @@ class _VetHomePageState extends State<VetHomePage> {
     Navigator.of(context).push(animalDetailRoute(dependencies.livestockRepository, dependencies.sanitaryRepository, animalId));
   }
 
+  // US-29: escanea el QR del animal y abre su ficha.
+  Future<void> _scanAnimal() async {
+    final repository = context.read<AppDependencies>().livestockRepository;
+    final animalId = await Navigator.of(context).push(qrScanRoute(repository));
+    if (animalId != null && mounted) _openAnimal(animalId);
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
@@ -131,6 +139,13 @@ class _VetHomePageState extends State<VetHomePage> {
             ),
             IconButton(onPressed: _openHistory, icon: const Icon(Icons.history), tooltip: l10n.historyAction),
           ],
+          if (_tab == 2)
+            IconButton(
+              key: const Key('scan-animal-qr'),
+              onPressed: _scanAnimal,
+              icon: const Icon(Icons.qr_code_scanner),
+              tooltip: l10n.qrScanTitle,
+            ),
         ],
       ),
       body: body,

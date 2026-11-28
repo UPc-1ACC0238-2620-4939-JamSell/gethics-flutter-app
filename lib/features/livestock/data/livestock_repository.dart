@@ -37,6 +37,16 @@ class LivestockRepository {
     }
   }
 
+  /// US-29: animal identificado por el codigo de su QR (GET api/v1/animals/qr/{code}); 404 si ningun animal lo tiene.
+  Future<Result<Animal>> getAnimalByQrCode(String code) async {
+    try {
+      final json = await _api.get('api/v1/animals/qr/${Uri.encodeComponent(code.trim())}') as Map<String, dynamic>;
+      return Success(Animal.fromJson(json));
+    } on ApiException catch (e) {
+      return Failure(e.message, isConnectionError: e.isConnectionError);
+    }
+  }
+
   /// 404 si la granja no existe, 400 si el id no es un UUID.
   Future<Result<Farm>> getFarm(String id) async {
     try {

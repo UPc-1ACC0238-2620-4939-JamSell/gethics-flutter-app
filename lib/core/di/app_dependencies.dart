@@ -5,6 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../features/analytics/data/alert_repository.dart';
 import '../../features/iam/data/auth_repository.dart';
+import '../../features/livestock/data/animal_cache.dart';
 import '../../features/livestock/data/livestock_repository.dart';
 import '../../features/sanitary/data/pending_sanitary_store.dart';
 import '../../features/sanitary/data/sanitary_repository.dart';
@@ -18,7 +19,7 @@ class AppDependencies {
   AppDependencies({required this.session, required this.api, this.sanitarySync})
       : authRepository = AuthRepository(api, session),
         sanitaryRepository = SanitaryRepository(api, offline: sanitarySync),
-        livestockRepository = LivestockRepository(api),
+        livestockRepository = LivestockRepository(api, cache: AnimalCache(session)),
         alertRepository = AlertRepository(api);
 
   final SessionStorage session;

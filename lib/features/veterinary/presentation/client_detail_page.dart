@@ -1,10 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
+import '../../../core/di/app_dependencies.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../shared/widgets/state_views.dart';
 import '../data/veterinary_repository.dart';
 import '../domain/assigned_client.dart';
+import 'client_care_page.dart';
 import 'client_detail_view_model.dart';
 import 'client_format.dart';
 
@@ -55,6 +57,16 @@ class ClientDetailPage extends StatelessWidget {
                 ),
               ],
             ),
+          ),
+          const SizedBox(height: 8),
+          // US-45: historial de atenciones del cliente.
+          OutlinedButton.icon(
+            key: const Key('client-care-history'),
+            onPressed: () => Navigator.of(context).push(
+              clientCareRoute(context.read<AppDependencies>().veterinaryRepository, client),
+            ),
+            icon: const Icon(Icons.history),
+            label: Text(l10n.clientCareAction),
           ),
           const SizedBox(height: 16),
           Text(l10n.clientFarmsTitle, style: Theme.of(context).textTheme.titleMedium),

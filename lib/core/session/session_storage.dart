@@ -10,6 +10,7 @@ class SessionStorage {
   static const _userIdKey = 'session.userId';
   static const _roleKey = 'session.role';
   static const _nameKey = 'session.name';
+  static const _cachePrefix = 'cache.';
 
   final SharedPreferences _preferences;
 
@@ -37,10 +38,18 @@ class SessionStorage {
     await _preferences.setString(_nameKey, name);
   }
 
+  /// Datos de consulta guardados para usarlos sin conexion (US-36). Pertenecen a la sesion: se borran al cerrarla.
+  String? readCache(String key) => _preferences.getString('$_cachePrefix$key');
+
+  Future<void> writeCache(String key, String value) => _preferences.setString('$_cachePrefix$key', value);
+
   Future<void> clear() async {
     await _preferences.remove(_tokenKey);
     await _preferences.remove(_userIdKey);
     await _preferences.remove(_roleKey);
     await _preferences.remove(_nameKey);
+    for (final key in _preferences.getKeys().where((key) => key.startsWith(_cachePrefix)).toList()) {
+      await _preferences.remove(key);
+    }
   }
 }

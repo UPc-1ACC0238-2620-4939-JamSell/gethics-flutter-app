@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../../../l10n/app_localizations.dart';
+import '../../../shared/widgets/offline_banner.dart';
 import '../../../shared/widgets/state_views.dart';
 import '../../sanitary/data/sanitary_repository.dart';
 import '../../sanitary/domain/animal_option.dart';
@@ -52,7 +53,12 @@ class AnimalDetailPage extends StatelessWidget {
         ),
       );
     }
-    return Scaffold(appBar: AppBar(title: Text(l10n.animalDetailTitle)), body: body);
+    return Scaffold(
+      appBar: AppBar(title: Text(l10n.animalDetailTitle)),
+      body: viewModel.offline
+          ? Column(children: [OfflineBanner(message: l10n.animalsOfflineNotice), Expanded(child: body)])
+          : body,
+    );
   }
 }
 

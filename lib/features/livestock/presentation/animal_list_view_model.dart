@@ -23,6 +23,7 @@ class AnimalListViewModel extends ChangeNotifier {
   List<Animal> _animals = const [];
   bool _loading = true;
   LoadError? _error;
+  bool _offline = false;
   Timer? _timer;
   int _requestId = 0;
   bool _disposed = false;
@@ -32,6 +33,9 @@ class AnimalListViewModel extends ChangeNotifier {
   List<Animal> get animals => _animals;
   bool get loading => _loading;
   LoadError? get error => _error;
+
+  /// US-36: true cuando el listado sale de la copia guardada porque no hay conexion.
+  bool get offline => _offline;
 
   /// true cuando hay texto de busqueda o un estado distinto al de por defecto (Activos).
   bool get hasActiveFilters => _query.trim().isNotEmpty || _status != AnimalStatus.active;
@@ -73,7 +77,9 @@ class AnimalListViewModel extends ChangeNotifier {
     switch (result) {
       case Success(:final data):
         _animals = data;
+        _offline = _repository.servedFromCache;
       case Failure(:final message, :final isConnectionError):
+        _offline = false;
         _error = LoadError(message, isConnection: isConnectionError);
     }
     notifyListeners();

@@ -58,4 +58,18 @@ class Animal {
         weightKg: (json['initialWeightKg'] as num?)?.toDouble(),
         status: AnimalStatus.fromApi(json['status'] as String?),
       );
+
+  /// Mismo formato que el backend, para guardar el animal en el dispositivo (US-36) y volver a leerlo con [fromJson].
+  Map<String, dynamic> toJson() => {
+        'id': id,
+        'tag': tag,
+        'breed': breed,
+        'farmId': farmId,
+        'qrCode': qrCode,
+        'name': name,
+        'sex': sex,
+        'birthDate': birthDate?.toIso8601String(),
+        'initialWeightKg': weightKg,
+        'status': status?.apiName,
+      };
 }

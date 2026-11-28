@@ -125,6 +125,7 @@
   "animalAgeMonths": "{count, plural, =1{1 month} other{{count} months}}",
   "animalAgeLessThanMonth": "Less than 1 month",
   "animalViewHistory": "View clinical history",
+  "animalsOfflineNotice": "Offline: showing the animals last saved on this device.",
   "clientsNone": "You have no assigned clients yet.",
   "clientLabel": "Client {code}",
   "clientNoLocation": "No location registered",

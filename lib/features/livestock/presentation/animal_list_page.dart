@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../../../l10n/app_localizations.dart';
+import '../../../shared/widgets/offline_banner.dart';
 import '../../../shared/widgets/state_views.dart';
 import '../domain/animal.dart';
 import 'animal_list_view_model.dart';
@@ -95,6 +96,7 @@ class _AnimalListPageState extends State<AnimalListPage> {
               ),
             ),
           ),
+        if (viewModel.offline) OfflineBanner(message: l10n.animalsOfflineNotice),
         Expanded(child: _Content(viewModel: viewModel, onOpenAnimal: widget.onOpenAnimal)),
       ],
     );

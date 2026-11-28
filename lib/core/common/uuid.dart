@@ -9,3 +9,12 @@ String newUuidV4([Random? random]) {
   final hex = bytes.map((b) => b.toRadixString(16).padLeft(2, '0')).join();
   return '${hex.substring(0, 8)}-${hex.substring(8, 12)}-${hex.substring(12, 16)}-${hex.substring(16, 20)}-${hex.substring(20)}';
 }
+
+/// UUID del veterinario a partir del id numerico de IAM: el backend identifica al veterinario con un UUID en
+/// `veterinarianId`, pero el login solo devuelve el id numerico. El numero va en hexadecimal en los ultimos 12 digitos
+/// (id 255 -> 00000000-0000-4000-8000-0000000000ff). Null si [userId] no es un entero positivo.
+String? uuidFromUserId(String? userId) {
+  final number = int.tryParse(userId ?? '');
+  if (number == null || number <= 0) return null;
+  return '00000000-0000-4000-8000-${number.toRadixString(16).padLeft(12, '0')}';
+}

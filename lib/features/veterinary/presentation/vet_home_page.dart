@@ -3,7 +3,6 @@ import 'package:provider/provider.dart';
 
 import '../../../core/di/app_dependencies.dart';
 import '../../../l10n/app_localizations.dart';
-import '../../../shared/widgets/state_views.dart';
 import '../../livestock/presentation/animal_detail_page.dart';
 import '../../livestock/presentation/animal_list_page.dart';
 import '../../livestock/presentation/animal_list_view_model.dart';
@@ -14,6 +13,10 @@ import '../../sanitary/presentation/register_event_page.dart';
 import '../../sanitary/presentation/sanitary_calendar_page.dart';
 import '../../sanitary/presentation/sanitary_calendar_view_model.dart';
 import '../../sanitary/presentation/upcoming_events_view_model.dart';
+import '../domain/assigned_client.dart';
+import 'assigned_clients_page.dart';
+import 'assigned_clients_view_model.dart';
+import 'client_detail_page.dart';
 
 /// Inicio del flujo veterinario: navegacion inferior con Clientes, Calendario, Animales y Perfil. Las pestanas sin historia
 /// implementada muestran un aviso; cada historia de usuario reemplaza su pestana por la pantalla real.
@@ -39,9 +42,13 @@ class _VetHomePageState extends State<VetHomePage> {
   late final AnimalListViewModel _animals;
   bool _animalsLoaded = false;
 
+  // US-44: clientes asignados; Clientes es la pestana inicial, asi que carga al abrir el inicio.
+  late final AssignedClientsViewModel _clients;
+
   @override
   void initState() {
     super.initState();
+    _clients = AssignedClientsViewModel(context.read<AppDependencies>().veterinaryRepository)..load();
     final repository = context.read<AppDependencies>().sanitaryRepository;
     _animals = AnimalListViewModel(context.read<AppDependencies>().livestockRepository);
     _calendar = SanitaryCalendarViewModel(repository);
@@ -54,6 +61,7 @@ class _VetHomePageState extends State<VetHomePage> {
     _upcoming.dispose();
     _calendar.dispose();
     _animals.dispose();
+    _clients.dispose();
     super.dispose();
   }
 
@@ -97,6 +105,11 @@ class _VetHomePageState extends State<VetHomePage> {
   // US-14: historial clinico; sin detalle de animal todavia, la pantalla deja elegir el animal.
   void _openHistory() => Navigator.of(context).push(clinicalHistoryRoute(context.read<AppDependencies>().sanitaryRepository));
 
+  // US-44: detalle del cliente elegido en la lista de asignados.
+  void _openClient(AssignedClient client) {
+    Navigator.of(context).push(clientDetailRoute(context.read<AppDependencies>().veterinaryRepository, client));
+  }
+
   // US-43: ficha del animal elegido en el listado, con su granja y el acceso a su historial clinico.
   void _openAnimal(String animalId) {
     final dependencies = context.read<AppDependencies>();
@@ -124,7 +137,7 @@ class _VetHomePageState extends State<VetHomePage> {
         ),
       2 => ChangeNotifierProvider.value(value: _animals, child: AnimalListPage(onOpenAnimal: _openAnimal)),
       3 => _ProfileTab(userName: widget.userName, onSignOut: widget.onSignOut),
-      _ => EmptyView(message: l10n.comingSoon),
+      _ => ChangeNotifierProvider.value(value: _clients, child: AssignedClientsPage(onOpenClient: _openClient)),
     };
     return Scaffold(
       appBar: AppBar(

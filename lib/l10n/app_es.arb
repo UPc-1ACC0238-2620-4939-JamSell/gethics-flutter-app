@@ -178,5 +178,41 @@
   "qrManualCode": "O escribe el código del animal",
   "qrSearch": "Buscar animal",
   "qrNotFound": "No se encontró ningún animal con ese código.",
-  "qrCameraUnavailable": "No se pudo usar la cámara. Permite el acceso a la cámara o escribe el código del animal."
+  "qrCameraUnavailable": "No se pudo usar la cámara. Permite el acceso a la cámara o escribe el código del animal.",
+  "clientsNone": "Aún no tienes clientes asignados.",
+  "clientLabel": "Cliente {code}",
+  "@clientLabel": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "clientNoLocation": "Sin ubicación registrada",
+  "clientLocation": "Ubicación",
+  "clientAssignedSince": "Asignado desde",
+  "clientPatientsTitle": "Pacientes",
+  "clientPatientsCount": "{count, plural, =0{Sin pacientes} =1{1 paciente} other{{count} pacientes}}",
+  "@clientPatientsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "clientPatientEvents": "{count, plural, =1{1 evento} other{{count} eventos}}",
+  "@clientPatientEvents": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "clientFarmsTitle": "Granjas",
+  "clientNoFarms": "El cliente no cuenta con granjas registradas.",
+  "clientCareTitle": "Historial de atenciones",
+  "clientCareAction": "Ver historial de atenciones",
+  "clientCareNone": "Este cliente aún no tiene atenciones registradas.",
+  "clientCareTreatment": "Tratamiento",
+  "clientCareNextControl": "Próximo control"
 }

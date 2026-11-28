@@ -18,6 +18,7 @@ class AnimalDetailViewModel extends ChangeNotifier {
   Farm? _farm;
   bool _loading = true;
   LoadError? _error;
+  bool _offline = false;
   bool _disposed = false;
 
   Animal? get animal => _animal;
@@ -26,6 +27,9 @@ class AnimalDetailViewModel extends ChangeNotifier {
   Farm? get farm => _farm;
   bool get loading => _loading;
   LoadError? get error => _error;
+
+  /// US-36: true cuando la ficha sale de la copia guardada porque no hay conexion (sin granja).
+  bool get offline => _offline;
 
   /// Primera carga y reintento.
   Future<void> load() async {
@@ -38,6 +42,7 @@ class AnimalDetailViewModel extends ChangeNotifier {
     switch (result) {
       case Success(:final data):
         _animal = data;
+        _offline = _repository.servedFromCache;
       case Failure(:final message, :final isConnectionError):
         _error = LoadError(message, isConnection: isConnectionError);
     }

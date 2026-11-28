@@ -173,5 +173,10 @@
     }
   },
   "animalAgeLessThanMonth": "Menos de 1 mes",
-  "animalViewHistory": "Ver historial clínico"
+  "animalViewHistory": "Ver historial clínico",
+  "qrScanTitle": "Identificar con código QR",
+  "qrManualCode": "O escribe el código del animal",
+  "qrSearch": "Buscar animal",
+  "qrNotFound": "No se encontró ningún animal con ese código.",
+  "qrCameraUnavailable": "No se pudo usar la cámara. Permite el acceso a la cámara o escribe el código del animal."
 }

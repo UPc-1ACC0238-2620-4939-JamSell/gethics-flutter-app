@@ -124,5 +124,10 @@
   "animalAgeYears": "{count, plural, =1{1 year} other{{count} years}}",
   "animalAgeMonths": "{count, plural, =1{1 month} other{{count} months}}",
   "animalAgeLessThanMonth": "Less than 1 month",
-  "animalViewHistory": "View clinical history"
+  "animalViewHistory": "View clinical history",
+  "qrScanTitle": "Identify with QR code",
+  "qrManualCode": "Or type the animal code",
+  "qrSearch": "Search animal",
+  "qrNotFound": "No animal was found with that code.",
+  "qrCameraUnavailable": "The camera could not be used. Allow camera access or type the animal code."
 }

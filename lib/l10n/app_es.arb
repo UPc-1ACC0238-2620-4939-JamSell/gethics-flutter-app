@@ -173,5 +173,6 @@
     }
   },
   "animalAgeLessThanMonth": "Menos de 1 mes",
-  "animalViewHistory": "Ver historial clínico"
+  "animalViewHistory": "Ver historial clínico",
+  "animalsOfflineNotice": "Sin conexión: se muestran los últimos animales guardados en el dispositivo."
 }

@@ -134,5 +134,10 @@
   "clientPatientsCount": "{count, plural, =0{No patients} =1{1 patient} other{{count} patients}}",
   "clientPatientEvents": "{count, plural, =1{1 event} other{{count} events}}",
   "clientFarmsTitle": "Farms",
-  "clientNoFarms": "The client has no registered farms."
+  "clientNoFarms": "The client has no registered farms.",
+  "clientCareTitle": "Care history",
+  "clientCareAction": "View care history",
+  "clientCareNone": "This client has no registered care yet.",
+  "clientCareTreatment": "Treatment",
+  "clientCareNextControl": "Next check-up"
 }

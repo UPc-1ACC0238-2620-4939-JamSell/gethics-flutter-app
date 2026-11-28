@@ -204,5 +204,10 @@
     }
   },
   "clientFarmsTitle": "Granjas",
-  "clientNoFarms": "El cliente no cuenta con granjas registradas."
+  "clientNoFarms": "El cliente no cuenta con granjas registradas.",
+  "clientCareTitle": "Historial de atenciones",
+  "clientCareAction": "Ver historial de atenciones",
+  "clientCareNone": "Este cliente aún no tiene atenciones registradas.",
+  "clientCareTreatment": "Tratamiento",
+  "clientCareNextControl": "Próximo control"
 }

@@ -1,6 +1,9 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <!-- Consumo de los Web Services de Gethics -->
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Lectura del codigo QR de los animales (US-29) -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
     <application
         android:label="Gethics"
         android:name="${applicationName}"

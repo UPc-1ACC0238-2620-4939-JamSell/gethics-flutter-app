@@ -125,5 +125,20 @@
   "animalAgeMonths": "{count, plural, =1{1 month} other{{count} months}}",
   "animalAgeLessThanMonth": "Less than 1 month",
   "animalViewHistory": "View clinical history",
-  "animalsOfflineNotice": "Offline: showing the animals last saved on this device."
+  "animalsOfflineNotice": "Offline: showing the animals last saved on this device.",
+  "clientsNone": "You have no assigned clients yet.",
+  "clientLabel": "Client {code}",
+  "clientNoLocation": "No location registered",
+  "clientLocation": "Location",
+  "clientAssignedSince": "Assigned since",
+  "clientPatientsTitle": "Patients",
+  "clientPatientsCount": "{count, plural, =0{No patients} =1{1 patient} other{{count} patients}}",
+  "clientPatientEvents": "{count, plural, =1{1 event} other{{count} events}}",
+  "clientFarmsTitle": "Farms",
+  "clientNoFarms": "The client has no registered farms.",
+  "clientCareTitle": "Care history",
+  "clientCareAction": "View care history",
+  "clientCareNone": "This client has no registered care yet.",
+  "clientCareTreatment": "Treatment",
+  "clientCareNextControl": "Next check-up"
 }

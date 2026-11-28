@@ -1,5 +1,7 @@
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../common/uuid.dart';
+
 /// Sesion del usuario guardada en el dispositivo: token JWT, id de IAM, rol y nombre para mostrar.
 class SessionStorage {
   SessionStorage(this._preferences);
@@ -16,6 +18,9 @@ class SessionStorage {
   /// Id de IAM (Long del backend, como texto). Identifica de quien son las operaciones offline (US-35); no es un
   /// ownerId ni un veterinarianId. null en una sesion iniciada antes de US-35: hasta volver a iniciar sesion no hay cola.
   String? get userId => _preferences.getString(_userIdKey);
+
+  /// UUID con el que el backend identifica al veterinario de la sesion (parametro `veterinarianId`); null sin userId.
+  String? get veterinarianId => uuidFromUserId(userId);
   String? get role => _preferences.getString(_roleKey);
   String? get name => _preferences.getString(_nameKey);
 

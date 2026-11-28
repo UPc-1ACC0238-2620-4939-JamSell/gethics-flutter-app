@@ -9,6 +9,7 @@ import '../../features/livestock/data/livestock_repository.dart';
 import '../../features/sanitary/data/pending_sanitary_store.dart';
 import '../../features/sanitary/data/sanitary_repository.dart';
 import '../../features/sanitary/data/sanitary_sync_service.dart';
+import '../../features/veterinary/data/veterinary_repository.dart';
 import '../network/api_client.dart';
 import '../session/session_storage.dart';
 
@@ -19,6 +20,7 @@ class AppDependencies {
       : authRepository = AuthRepository(api, session),
         sanitaryRepository = SanitaryRepository(api, offline: sanitarySync),
         livestockRepository = LivestockRepository(api),
+        veterinaryRepository = VeterinaryRepository(api, session),
         alertRepository = AlertRepository(api);
 
   final SessionStorage session;
@@ -26,6 +28,7 @@ class AppDependencies {
   final AuthRepository authRepository;
   final SanitaryRepository sanitaryRepository;
   final LivestockRepository livestockRepository;
+  final VeterinaryRepository veterinaryRepository;
   final AlertRepository alertRepository;
 
   /// US-35: cola offline de registrar/programar eventos; null si la base local no se pudo abrir (sin cola, como antes).

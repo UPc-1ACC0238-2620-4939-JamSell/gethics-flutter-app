@@ -179,6 +179,7 @@
   "qrSearch": "Buscar animal",
   "qrNotFound": "No se encontró ningún animal con ese código.",
   "qrCameraUnavailable": "No se pudo usar la cámara. Permite el acceso a la cámara o escribe el código del animal.",
+  "animalsOfflineNotice": "Sin conexión: se muestran los últimos animales guardados en el dispositivo.",
   "clientsNone": "Aún no tienes clientes asignados.",
   "clientLabel": "Cliente {code}",
   "@clientLabel": {

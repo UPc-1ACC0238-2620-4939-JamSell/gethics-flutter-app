@@ -130,6 +130,7 @@
   "qrSearch": "Search animal",
   "qrNotFound": "No animal was found with that code.",
   "qrCameraUnavailable": "The camera could not be used. Allow camera access or type the animal code.",
+  "animalsOfflineNotice": "Offline: showing the animals last saved on this device.",
   "clientsNone": "You have no assigned clients yet.",
   "clientLabel": "Client {code}",
   "clientNoLocation": "No location registered",

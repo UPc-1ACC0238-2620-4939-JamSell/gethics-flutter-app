@@ -173,5 +173,36 @@
     }
   },
   "animalAgeLessThanMonth": "Menos de 1 mes",
-  "animalViewHistory": "Ver historial clínico"
+  "animalViewHistory": "Ver historial clínico",
+  "clientsNone": "Aún no tienes clientes asignados.",
+  "clientLabel": "Cliente {code}",
+  "@clientLabel": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "clientNoLocation": "Sin ubicación registrada",
+  "clientLocation": "Ubicación",
+  "clientAssignedSince": "Asignado desde",
+  "clientPatientsTitle": "Pacientes",
+  "clientPatientsCount": "{count, plural, =0{Sin pacientes} =1{1 paciente} other{{count} pacientes}}",
+  "@clientPatientsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "clientPatientEvents": "{count, plural, =1{1 evento} other{{count} eventos}}",
+  "@clientPatientEvents": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "clientFarmsTitle": "Granjas",
+  "clientNoFarms": "El cliente no cuenta con granjas registradas."
 }

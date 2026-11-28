@@ -4,6 +4,7 @@ import '../../../core/network/api_exception.dart';
 import '../../../core/session/session_storage.dart';
 import '../../livestock/domain/farm.dart';
 import '../domain/assigned_client.dart';
+import '../domain/client_care.dart';
 import '../domain/client_patient.dart';
 
 /// Clientes del veterinario: GET api/v1/vet/clients, GET api/v1/farms?ownerId= y GET api/v1/vet/clients/{id}/animals.
@@ -55,6 +56,24 @@ class VeterinaryRepository {
           .map((item) => ClientPatient.fromJson(item as Map<String, dynamic>))
           .toList();
       return Success(patients);
+    } on ApiException catch (e) {
+      return Failure(e.message, isConnectionError: e.isConnectionError);
+    }
+  }
+
+  /// Atenciones registradas a los animales del cliente; vacio si todavia no tiene. 403 si el cliente no esta asignado.
+  Future<Result<List<ClientCare>>> getClientCare(String clientId) async {
+    final veterinarianId = _session.veterinarianId;
+    if (veterinarianId == null) return const Failure('');
+    try {
+      final json = await _api.get(
+        'api/v1/vet/clients/$clientId/care',
+        query: {'veterinarianId': veterinarianId},
+      ) as Map<String, dynamic>;
+      final care = (json['care'] as List<dynamic>? ?? const [])
+          .map((item) => ClientCare.fromJson(item as Map<String, dynamic>))
+          .toList();
+      return Success(care);
     } on ApiException catch (e) {
       return Failure(e.message, isConnectionError: e.isConnectionError);
     }

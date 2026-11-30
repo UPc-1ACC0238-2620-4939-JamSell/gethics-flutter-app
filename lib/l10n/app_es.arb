@@ -215,5 +215,28 @@
   "clientCareAction": "Ver historial de atenciones",
   "clientCareNone": "Este cliente aún no tiene atenciones registradas.",
   "clientCareTreatment": "Tratamiento",
-  "clientCareNextControl": "Próximo control"
+  "clientCareNextControl": "Próximo control",
+  "syncQueueSummary": "Pendientes: {pending} · Con error: {failed}",
+    "@syncQueueSummary": {
+      "placeholders": {
+        "pending": {
+          "type": "int"
+        },
+        "failed": {
+          "type": "int"
+        }
+      }
+    },
+    "syncRetryAction": "Reintentar sincronización",
+    "syncRetrying": "Sincronizando…",
+    "syncDone": "Sincronización completada. Tus eventos ya están en el servidor.",
+    "syncRejected": "{count, plural, =1{El servidor rechazó 1 evento. Sigue guardado en tu dispositivo.} other{El servidor rechazó {count} eventos. Siguen guardados en tu dispositivo.}}",
+    "@syncRejected": {
+      "placeholders": {
+        "count": {
+          "type": "int"
+        }
+      }
+    },
+    "syncUnavailable": "No hay conexión con el servidor. Tus eventos siguen guardados y se enviarán cuando vuelva la conexión."
 }

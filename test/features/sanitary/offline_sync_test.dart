@@ -14,6 +14,7 @@ import 'package:gethics/features/sanitary/data/sanitary_sync_service.dart';
 import 'package:gethics/features/sanitary/domain/animal_option.dart';
 import 'package:gethics/features/sanitary/domain/upcoming_event.dart';
 import 'package:gethics/features/sanitary/presentation/register_event_page.dart';
+import 'package:gethics/features/sanitary/presentation/sync_queue_card.dart';
 import 'package:gethics/l10n/app_localizations.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
@@ -68,13 +69,13 @@ ApiClient apiFor(IdempotentBackend backend, SessionStorage session, {Duration ti
     );
 
 SanitaryRequest request(String id, {String animal = 'a1', String? description}) => SanitaryRequest(
-      operation: SanitaryOperation.register,
-      animalId: animal,
-      type: SanitaryEventType.checkup,
-      date: '2026-11-26T00:00:00',
-      description: description,
-      clientRequestId: id,
-    );
+  operation: SanitaryOperation.register,
+  animalId: animal,
+  type: SanitaryEventType.checkup,
+  date: '2026-11-26T00:00:00',
+  description: description,
+  clientRequestId: id,
+);
 
 PendingSanitaryOperation pending(String id, {String userId = '7', int createdAt = 1}) => PendingSanitaryOperation(
     request: request(id), userId: userId, createdAt: DateTime.fromMillisecondsSinceEpoch(createdAt));
@@ -93,12 +94,12 @@ void main() {
   }
 
   SanitarySyncService service(
-    PendingSanitaryStore store,
-    ApiClient api,
-    SessionStorage session, {
-    Stream<void>? reconnections,
-    Duration Function(int)? retryDelay,
-  }) {
+      PendingSanitaryStore store,
+      ApiClient api,
+      SessionStorage session, {
+        Stream<void>? reconnections,
+        Duration Function(int)? retryDelay,
+      }) {
     final sync = SanitarySyncService(
       store: store,
       api: api,
@@ -208,6 +209,22 @@ void main() {
 
       expect(await store.retry('7', 'id-1'), isTrue);
       expect((await store.pending('7')).single.clientRequestId, 'id-1');
+    });
+
+    test('US-40: reintentar todas vuelve a PENDING solo las FAILED del usuario y borra el error', () async {
+      final store = await openStore();
+      await store.insert(pending('id-1'));
+      await store.insert(pending('id-2', createdAt: 2));
+      await store.insert(pending('de-8', userId: '8'));
+      await store.markFailed('id-1', 'Animal invalido.');
+      await store.markFailed('de-8', 'x');
+
+      expect(await store.retryAllFailed('7'), 1);
+
+      final ops = await store.all('7');
+      expect(ops.map((o) => o.status), [PendingStatus.pending, PendingStatus.pending]);
+      expect(ops.first.lastError, isNull);
+      expect((await store.all('8')).single.status, PendingStatus.failed); // la de otro usuario no se toca
     });
   });
 
@@ -568,6 +585,65 @@ void main() {
       expect(await sync.operations(), isEmpty);
       expect(notified, greaterThan(0));
     });
+
+    test('US-40: counts separa pendientes y con error', () async {
+      final (store, backend, session) = await queued(['id-1', 'id-2']);
+      backend.override = (r) async => jsonDecode(r.body)['clientRequestId'] == 'id-1'
+          ? http.Response('{"message":"Animal invalido."}', 400)
+          : await offline(r);
+      final sync = service(store, apiFor(backend, session), session);
+      await sync.sync();
+
+      final counts = await sync.counts();
+
+      expect(counts.failed, 1);
+      expect(counts.pending, 1);
+    });
+
+    test('US-40: reintentar todo con exito reenvia las FAILED con el mismo id y vacia la cola', () async {
+      final (store, backend, session) = await queued(['id-1', 'id-2']);
+      backend.override = (_) async => http.Response('{"message":"Animal invalido."}', 400);
+      final sync = service(store, apiFor(backend, session), session);
+      await sync.sync();
+      expect((await sync.counts()).failed, 2);
+
+      backend
+        ..override = null
+        ..requests.clear();
+      final report = await sync.retryAll();
+
+      expect(report.result, RetryResult.done);
+      expect(backend.ids, ['id-1', 'id-2']);
+      expect(await sync.operations(), isEmpty);
+    });
+
+    test('US-40: reintentar sin red avisa y deja los eventos intactos', () async {
+      final (store, backend, session) = await queued(['id-1']);
+      backend.override = (_) async => http.Response('{"message":"Animal invalido."}', 400);
+      final sync = service(store, apiFor(backend, session), session);
+      await sync.sync();
+
+      backend.override = offline;
+      final report = await sync.retryAll();
+
+      expect(report.result, RetryResult.unavailable);
+      final op = (await sync.operations()).single;
+      expect(op.clientRequestId, 'id-1'); // nada se perdio
+      expect(op.status, PendingStatus.pending); // se enviara sola al volver la red
+    });
+
+    test('US-40: si el servidor la rechaza otra vez sigue FAILED y se informa cuantas', () async {
+      final (store, backend, session) = await queued(['id-1']);
+      backend.override = (_) async => http.Response('{"message":"Animal invalido."}', 400);
+      final sync = service(store, apiFor(backend, session), session);
+      await sync.sync();
+
+      final report = await sync.retryAll();
+
+      expect(report.result, RetryResult.rejected);
+      expect(report.failed, 1);
+      expect((await sync.operations()).single.status, PendingStatus.failed);
+    });
   });
 
   test('sin conexion el formulario usa la ultima lista de animales del mismo usuario', () async {
@@ -590,6 +666,62 @@ void main() {
   });
 
   group('pantalla', () {
+    Widget cardApp(SanitarySyncService sync, String locale) => MaterialApp(
+      locale: Locale(locale),
+      localizationsDelegates: const [AppLocalizations.delegate, ...GlobalMaterialLocalizations.delegates],
+      supportedLocales: AppLocalizations.supportedLocales,
+      home: Scaffold(body: SyncQueueCard(sync: sync)),
+    );
+
+    testWidgets('US-40: la tarjeta cuenta pendientes y con error y Reintentar sincroniza y avisa (es)', (tester) async {
+      final session = await signedIn();
+      final backend = IdempotentBackend();
+      final store = await PendingSanitaryStore.open(factory: databaseFactoryFfiNoIsolate, path: inMemoryDatabasePath);
+      opened.add(store);
+      await store.insert(pending('id-1'));
+      await store.insert(pending('id-2', createdAt: 2));
+      await store.markFailed('id-1', 'Animal invalido.');
+      final sync = service(store, apiFor(backend, session), session);
+
+      await tester.pumpWidget(cardApp(sync, 'es'));
+      await tester.pumpAndSettle();
+      expect(find.text('Pendientes: 1 · Con error: 1'), findsOneWidget);
+      expect(find.text('Reintentar sincronización'), findsOneWidget);
+
+      await tester.tap(find.byKey(const Key('sync-retry')));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Sincronización completada. Tus eventos ya están en el servidor.'), findsOneWidget);
+      expect(find.byKey(const Key('sync-summary')), findsNothing); // la cola quedo vacia
+      expect(await store.all('7'), isEmpty);
+      expect(backend.ids, ['id-1', 'id-2']); // las dos se enviaron en orden, cada una con su mismo id
+    });
+
+    testWidgets('US-40: sin conexion avisa y los eventos siguen en la cola (en)', (tester) async {
+      final session = await signedIn();
+      final backend = IdempotentBackend()..override = offline;
+      final store = await PendingSanitaryStore.open(factory: databaseFactoryFfiNoIsolate, path: inMemoryDatabasePath);
+      opened.add(store);
+      await store.insert(pending('id-1'));
+      await store.insert(pending('id-2', createdAt: 2));
+      await store.markFailed('id-1', 'Animal invalido.');
+      final sync = service(store, apiFor(backend, session), session);
+
+      await tester.pumpWidget(cardApp(sync, 'en'));
+      await tester.pumpAndSettle();
+      expect(find.text('Pending: 1 · Failed: 1'), findsOneWidget);
+
+      await tester.tap(find.byKey(const Key('sync-retry')));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Cannot reach the server. Your events are still saved and will be sent when the connection is restored.'),
+          findsOneWidget);
+      expect(find.text('Pending: 2 · Failed: 0'), findsOneWidget); // nada se perdio
+      expect((await store.all('7')).map((o) => o.clientRequestId), ['id-1', 'id-2']);
+
+      await tester.pumpWidget(const SizedBox()); // desmonta la tarjeta antes de cerrar el servicio
+      sync.dispose(); // cancela el reintento programado
+    });
     for (final (locale, message) in [
       ('es', 'Evento guardado sin conexión. Se sincronizará cuando vuelva la conexión.'),
       ('en', 'Event saved offline. It will sync when the connection is restored.'),

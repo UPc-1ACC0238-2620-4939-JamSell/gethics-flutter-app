@@ -145,5 +145,11 @@
   "clientCareAction": "View care history",
   "clientCareNone": "This client has no registered care yet.",
   "clientCareTreatment": "Treatment",
-  "clientCareNextControl": "Next check-up"
+  "clientCareNextControl": "Next check-up",
+  "syncQueueSummary": "Pending: {pending} · Failed: {failed}",
+  "syncRetryAction": "Retry sync",
+  "syncRetrying": "Syncing…",
+  "syncDone": "Sync complete. Your events are now on the server.",
+  "syncRejected": "{count, plural, =1{The server rejected 1 event. It is still saved on your device.} other{The server rejected {count} events. They are still saved on your device.}}",
+  "syncUnavailable": "Cannot reach the server. Your events are still saved and will be sent when the connection is restored."
 }

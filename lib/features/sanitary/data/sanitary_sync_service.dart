@@ -11,7 +11,11 @@ import 'pending_sanitary_store.dart';
 
 /// US-35: sent = el backend lo guardo (201, o 200 si ya lo tenia); queued = quedo en el dispositivo y se enviara solo.
 enum SanitarySaveResult { sent, queued }
+/// US-40: resultado de reintentar toda la cola. done = no queda nada; rejected = el servidor volvio a rechazar alguna
+/// (siguen guardadas); unavailable = sin conexion o sin sesion, la cola queda intacta y se enviara cuando vuelva.
+enum RetryResult { done, rejected, unavailable }
 
+typedef RetryReport = ({RetryResult result, int failed});
 /// Resultado de un envio. transient (sin conexion, timeout, 408, 429, 5xx) se reintenta; session (401/403, o la sesion
 /// cambio) espera a que vuelva el mismo usuario; rejected (otro 4xx) no se reenvia solo.
 sealed class _Outcome {
@@ -268,7 +272,29 @@ class SanitarySyncService extends ChangeNotifier {
     _notify();
     await sync();
   }
+  /// US-40: cuantas operaciones PENDING y FAILED tiene el usuario de la sesion (para la tarjeta de la cola).
+  Future<({int pending, int failed})> counts() async {
+    final all = await operations();
+    return (
+    pending: all.where((o) => o.status == PendingStatus.pending).length,
+    failed: all.where((o) => o.status == PendingStatus.failed).length,
+    );
+  }
 
+  /// US-40: boton "Reintentar sincronizacion". Las FAILED vuelven a PENDING (mismo clientRequestId, el backend no duplica)
+  /// y se envia toda la cola ahora. Sin red nada se pierde: queda PENDING y se reintenta sola al volver la conexion.
+  Future<RetryReport> retryAll() async {
+    final user = _user();
+    if (user == null) return (result: RetryResult.unavailable, failed: 0);
+    await _store.retryAllFailed(user.id);
+    _failures = 0;
+    _notify();
+    await sync();
+    final left = await _store.all(user.id);
+    final failed = left.where((o) => o.status == PendingStatus.failed).length;
+    if (left.length > failed) return (result: RetryResult.unavailable, failed: failed); // quedan PENDING: no se pudo enviar
+    return failed > 0 ? (result: RetryResult.rejected, failed: failed) : (result: RetryResult.done, failed: 0);
+  }
   Future<T> _locked<T>(Future<T> Function() action) {
     final result = _lock.then((_) => action());
     _lock = result.then((_) {}, onError: (_) {});

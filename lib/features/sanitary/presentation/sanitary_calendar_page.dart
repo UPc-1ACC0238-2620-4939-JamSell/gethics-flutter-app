@@ -1,7 +1,9 @@
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
-
+import '../../../core/di/app_dependencies.dart';
+import '../data/sanitary_sync_service.dart';
+import 'sync_queue_card.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../shared/widgets/state_views.dart';
 import '../domain/upcoming_event.dart';
@@ -14,18 +16,33 @@ import 'upcoming_events_view_model.dart';
 /// secciones comparten la misma tarjeta y el mismo dialogo de reprogramacion; tirar para actualizar recarga ambas.
 class SanitaryCalendarPage extends StatelessWidget {
   const SanitaryCalendarPage({super.key});
-
+  SanitarySyncService? _syncOf(BuildContext context) {
+    try {
+      return context.read<AppDependencies>().sanitarySync;
+    } on ProviderNotFoundException {
+      return null;
+    }
+  }
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final upcoming = context.watch<UpcomingEventsViewModel>();
     final calendar = context.watch<SanitaryCalendarViewModel>();
+    final sync = _syncOf(context);
     return RefreshIndicator(
       onRefresh: () => Future.wait([upcoming.load(), calendar.load()]),
       child: ListView(
         physics: const AlwaysScrollableScrollPhysics(),
         padding: const EdgeInsets.all(16),
-        children: [
+        children: [  if (sync != null) ...[
+          SyncQueueCard(
+            sync: sync,
+            onSynced: () async {
+              await Future.wait([upcoming.load(), calendar.load()]);
+            },
+          ),
+          const SizedBox(height: 16),
+        ],
           Text(l10n.upcomingTitle, style: Theme.of(context).textTheme.titleMedium),
           const SizedBox(height: 8),
           ..._alerts(context, l10n, upcoming),

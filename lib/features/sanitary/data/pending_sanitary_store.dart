@@ -160,7 +160,14 @@ class PendingSanitaryStore {
         where: 'client_request_id = ? AND user_id = ?', whereArgs: [clientRequestId, userId]);
     return count > 0;
   }
-
+  /// US-40: todas las FAILED del usuario vuelven a PENDING con sus mismos clientRequestId y se borra su ultimo error.
+  /// Devuelve cuantas eran.
+  Future<int> retryAllFailed(String userId) => _db.update(
+    _table,
+    {'status': 'PENDING', 'last_error': null},
+    where: "user_id = ? AND status = 'FAILED'",
+    whereArgs: [userId],
+  );
   Future<void> _update(String clientRequestId, PendingStatus status, String error) => _db.update(
         _table,
         {'status': _statusName(status), 'last_error': error},

@@ -1,4 +1,3 @@
-import 'package:flutter_localizations/flutter_localizations.dart' show GlobalWidgetsLocalizations;
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
@@ -28,11 +27,8 @@ class GethicsApp extends StatelessWidget {
         onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
         debugShowCheckedModeBanner: false,
         theme: buildGethicsTheme(),
-        localizationsDelegates: const [
-          AppLocalizations.delegate,
-          GlobalMaterialLocalizations.delegate,
-          GlobalWidgetsLocalizations.delegate,
-        ],
+        // Material, Cupertino y Widgets en el idioma de la app (sin el de Cupertino falla en espanol).
+        localizationsDelegates: const [AppLocalizations.delegate, ...GlobalMaterialLocalizations.delegates],
         supportedLocales: AppLocalizations.supportedLocales,
         initialRoute: dependencies.session.isSignedIn ? Routes.home : Routes.signIn,
         routes: _routes,
@@ -44,12 +40,17 @@ class GethicsApp extends StatelessWidget {
         Routes.signIn: (context) => ChangeNotifierProvider(
               create: (_) => SignInViewModel(dependencies.authRepository),
               child: SignInPage(
-                onSignedIn: () => Navigator.of(context).pushReplacementNamed(Routes.home),
+                onSignedIn: () {
+                  dependencies.sanitarySync?.sync(); // US-35: envia lo que este usuario dejo pendiente
+                  Navigator.of(context).pushReplacementNamed(Routes.home);
+                },
               ),
             ),
         Routes.home: (context) => VetHomePage(
               userName: dependencies.session.name ?? '',
               onSignOut: () async {
+                // US-35: las operaciones pendientes se conservan y no se envian con la sesion de otro usuario.
+                dependencies.sanitarySync?.suspend();
                 await dependencies.authRepository.signOut();
                 if (context.mounted) {
                   Navigator.of(context).pushNamedAndRemoveUntil(Routes.signIn, (_) => false);

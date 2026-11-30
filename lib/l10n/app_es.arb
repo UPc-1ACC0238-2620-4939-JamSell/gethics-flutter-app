@@ -22,5 +22,221 @@
       }
     }
   },
-  "signOut": "Cerrar sesión"
+  "signOut": "Cerrar sesión",
+  "upcomingTitle": "Próximos eventos",
+  "upcomingEmpty": "No hay alertas pendientes.",
+  "unknownAnimal": "Animal sin identificar",
+  "badgeOverdue": "Vencido",
+  "badgeUrgent": "Urgente",
+  "badgeUpcoming": "Próximo",
+  "upcomingDueToday": "Vence hoy",
+  "upcomingDueIn": "{count, plural, =1{Vence mañana} other{Vence en {count} días}}",
+  "@upcomingDueIn": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "upcomingOverdueBy": "{count, plural, =1{Venció ayer} other{Venció hace {count} días}}",
+  "@upcomingOverdueBy": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "upcomingNeedAttention": "{count, plural, =1{1 evento requiere atención} other{{count} eventos requieren atención}}",
+  "@upcomingNeedAttention": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "typeVaccination": "Vacuna",
+  "typeTreatment": "Tratamiento",
+  "typeDisease": "Enfermedad",
+  "typeCheckup": "Chequeo",
+  "typeOther": "Otro",
+  "rescheduleAction": "Reprogramar",
+  "rescheduleTitle": "Reprogramar evento",
+  "rescheduleDate": "Nueva fecha",
+  "rescheduleNotes": "Notas (opcional)",
+  "rescheduleConfirm": "Reprogramar",
+  "reschedulePastDate": "La nueva fecha no puede ser anterior a hoy.",
+  "rescheduleError": "No se pudo reprogramar el evento.",
+  "cancel": "Cancelar",
+  "registerEventAction": "Registrar evento",
+  "registerEventTitle": "Registrar evento sanitario",
+  "registerEventAnimal": "Animal",
+  "registerEventType": "Tipo de evento",
+  "registerEventDate": "Fecha del evento",
+  "registerEventNotes": "Observaciones (opcional)",
+  "registerEventSubmit": "Registrar",
+  "registerEventRequired": "Campo obligatorio.",
+  "registerEventFutureDate": "La fecha del evento no puede ser posterior a hoy.",
+  "registerEventError": "No se pudo registrar el evento.",
+  "registerEventNoAnimals": "No hay animales registrados.",
+  "registerEventSuccess": "Evento sanitario registrado.",
+  "historyTitle": "Historial clínico",
+  "historyAction": "Ver historial clínico",
+  "historySelectAnimal": "Selecciona un animal para ver su historial.",
+  "historyEmpty": "Sin registros.",
+  "historyNoDate": "Sin fecha registrada",
+  "historyStatusScheduled": "Programado",
+  "historyStatusCompleted": "Realizado",
+  "historyStatusCancelled": "Cancelado",
+  "calendarPreviousMonth": "Mes anterior",
+  "calendarNextMonth": "Mes siguiente",
+  "calendarMonthEmpty": "No hay actividades pendientes este mes.",
+  "cancelEventAction": "Cancelar evento",
+  "cancelEventTitle": "¿Cancelar este evento?",
+  "cancelEventMessage": "El evento quedará como cancelado y se conservará en el historial clínico.",
+  "cancelEventKeep": "Mantener evento",
+  "cancelEventError": "No se pudo cancelar el evento.",
+  "cancelEventSuccess": "Evento cancelado.",
+  "scheduleVaccinationTitle": "Programar vacuna",
+  "scheduleVaccinationDate": "Fecha programada",
+  "scheduleVaccinationSubmit": "Programar",
+  "scheduleVaccinationPastDate": "La fecha programada no puede ser anterior a hoy.",
+  "scheduleVaccinationError": "No se pudo programar la vacuna.",
+  "scheduleVaccinationSuccess": "Vacuna programada.",
+  "sanitarySavedOffline": "Evento guardado sin conexión. Se sincronizará cuando vuelva la conexión.",
+  "completeEventAction": "Marcar como aplicada",
+  "completeEventTitle": "Registrar aplicación",
+  "completeEventDate": "Fecha de aplicación",
+  "completeEventError": "No se pudo registrar la aplicación.",
+  "completeEventSuccess": "Vacuna registrada como aplicada.",
+  "trendAlertsTitle": "Alertas por tendencias",
+  "trendAlertsEmpty": "No hay alertas registradas.",
+  "trendAlertsOwnerUnavailable": "No hay un propietario seleccionado para consultar sus alertas.",
+  "trendTypeSanitary": "Tendencia sanitaria",
+  "trendTypeFinancial": "Tendencia financiera",
+  "trendTypeCombined": "Tendencia combinada",
+  "riskLow": "Riesgo bajo",
+  "riskMedium": "Riesgo medio",
+  "riskHigh": "Riesgo alto",
+  "riskCritical": "Riesgo crítico",
+  "alertStatusPending": "Pendiente",
+  "alertStatusSent": "Enviada",
+  "alertStatusRead": "Leída",
+  "navAnimals": "Animales",
+  "animalsSearchHint": "Buscar por código, nombre o raza",
+  "animalsSearchClear": "Borrar búsqueda",
+  "animalsClearFilters": "Limpiar filtros",
+  "animalsNoResults": "Sin resultados.",
+  "animalsNone": "No hay animales registrados.",
+  "filterActive": "Activos",
+  "filterSold": "Vendidos",
+  "filterDeceased": "Fallecidos",
+  "filterInactive": "Inactivos",
+  "animalStatusActive": "Activo",
+  "animalStatusSold": "Vendido",
+  "animalStatusDeceased": "Fallecido",
+  "animalStatusInactive": "Inactivo",
+  "animalDetailTitle": "Detalle del animal",
+  "animalBreed": "Raza",
+  "animalAge": "Edad",
+  "animalGender": "Género",
+  "animalBirthDate": "Nacimiento",
+  "animalWeight": "Peso",
+  "animalQr": "Código QR",
+  "animalStatus": "Estado",
+  "animalFarm": "Granja",
+  "animalNoFarm": "Sin granja asignada",
+  "animalSexMale": "Macho",
+  "animalSexFemale": "Hembra",
+  "animalSexUnspecified": "Sin especificar",
+  "animalWeightValue": "{kg} kg",
+  "@animalWeightValue": {
+    "placeholders": {
+      "kg": {
+        "type": "String"
+      }
+    }
+  },
+  "animalAgeYears": "{count, plural, =1{1 año} other{{count} años}}",
+  "@animalAgeYears": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "animalAgeMonths": "{count, plural, =1{1 mes} other{{count} meses}}",
+  "@animalAgeMonths": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "animalAgeLessThanMonth": "Menos de 1 mes",
+  "animalViewHistory": "Ver historial clínico",
+  "qrScanTitle": "Identificar con código QR",
+  "qrManualCode": "O escribe el código del animal",
+  "qrSearch": "Buscar animal",
+  "qrNotFound": "No se encontró ningún animal con ese código.",
+  "qrCameraUnavailable": "No se pudo usar la cámara. Permite el acceso a la cámara o escribe el código del animal.",
+  "animalsOfflineNotice": "Sin conexión: se muestran los últimos animales guardados en el dispositivo.",
+  "clientsNone": "Aún no tienes clientes asignados.",
+  "clientLabel": "Cliente {code}",
+  "@clientLabel": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "clientNoLocation": "Sin ubicación registrada",
+  "clientLocation": "Ubicación",
+  "clientAssignedSince": "Asignado desde",
+  "clientPatientsTitle": "Pacientes",
+  "clientPatientsCount": "{count, plural, =0{Sin pacientes} =1{1 paciente} other{{count} pacientes}}",
+  "@clientPatientsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "clientPatientEvents": "{count, plural, =1{1 evento} other{{count} eventos}}",
+  "@clientPatientEvents": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "clientFarmsTitle": "Granjas",
+  "clientNoFarms": "El cliente no cuenta con granjas registradas.",
+  "clientCareTitle": "Historial de atenciones",
+  "clientCareAction": "Ver historial de atenciones",
+  "clientCareNone": "Este cliente aún no tiene atenciones registradas.",
+  "clientCareTreatment": "Tratamiento",
+  "clientCareNextControl": "Próximo control",
+  "syncQueueSummary": "Pendientes: {pending} · Con error: {failed}",
+    "@syncQueueSummary": {
+      "placeholders": {
+        "pending": {
+          "type": "int"
+        },
+        "failed": {
+          "type": "int"
+        }
+      }
+    },
+    "syncRetryAction": "Reintentar sincronización",
+    "syncRetrying": "Sincronizando…",
+    "syncDone": "Sincronización completada. Tus eventos ya están en el servidor.",
+    "syncRejected": "{count, plural, =1{El servidor rechazó 1 evento. Sigue guardado en tu dispositivo.} other{El servidor rechazó {count} eventos. Siguen guardados en tu dispositivo.}}",
+    "@syncRejected": {
+      "placeholders": {
+        "count": {
+          "type": "int"
+        }
+      }
+    },
+    "syncUnavailable": "No hay conexión con el servidor. Tus eventos siguen guardados y se enviarán cuando vuelva la conexión."
 }
